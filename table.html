@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jay's Furniture — Tables</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #e0e7ff, #fef6e4, #f3e8ff);
+      color: #111;
+      min-height: 100vh;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      max-width: 1250px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 25px;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 55px;
+      height: 55px;
+      background: linear-gradient(135deg, #c99b55, #e0b469);
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      font-size: 18px;
+      box-shadow: 0 4px 10px rgba(201, 155, 85, 0.4);
+    }
+
+    .brand h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #a78bfa, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav a {
+      margin-left: 15px;
+      font-weight: 600;
+      color: #333;
+      transition: color 0.3s ease;
+    }
+    nav a:hover { color: #c99b55; }
+
+    h2 {
+      text-align: center;
+      font-size: 1.2rem;
+      margin-top: 30px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #a855f7, #f97316);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      margin-top: 35px;
+    }
+
+    @media (max-width: 768px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .card img {
+      width: 100%;
+      height: auto;
+      max-height: 250px;
+      object-fit: contain;
+      background: #f0f0f0;
+      display: block;
+      border-radius: 12px;
+    }
+
+    .card-body {
+      padding: 18px;
+      text-align: center;
+    }
+
+    .title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      color: #2e2e2e;
+    }
+
+    .meta {
+      color: #6b6b6b;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #c99b55;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+  background: linear-gradient(90deg, #007bff, #00b4d8);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.btn:hover {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, #00b4d8, #007bff);
+}
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.65);
+      backdrop-filter: blur(6px);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: rgba(255,255,255,0.95);
+      border-radius: 18px;
+      width: 90%;
+      max-width: 500px;
+      max-height: 90vh;
+      padding: 20px;
+      color: #333;
+      text-align: left;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+      animation: zoomIn 0.4s ease;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      overflow-y: auto;
+    }
+
+    .modal-content img {
+      width: 100%;
+      height: auto;
+      max-height: 250px;
+      object-fit: contain;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      background: #f0f0f0;
+      display: block;
+    }
+
+    #modalSpecs {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    #modalSpecs li {
+      margin-bottom: 8px;
+      padding: 8px;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .close {
+      float: right;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    footer {
+      margin-top: 50px;
+      text-align: center;
+      color: #6b6b6b;
+      font-size: 0.9rem;
+    }
+              /* Active nav link styling */
+      nav a.active {
+        background: linear-gradient(90deg,#c99b55,#e0b469);
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(201,155,85,0.4);
+        transform: scale(1.05);
+      }
+        
+    html {
+  scroll-padding-top: 100px;
+}
+
+      @media(max-width:768px){
+      nav {
+    display:flex;                   /* horizontal layout */
+    overflow-x:auto;                /* allow scrolling */
+    padding:10px 0;
+    gap:10px;                       /* space between links */
+    -webkit-overflow-scrolling: touch; /* smooth scroll on iOS */
+  }
+
+  /* Hide scrollbar for cleaner look */
+  nav::-webkit-scrollbar { display:none; }
+
+  nav a {
+    flex:0 0 auto;                 /* prevent shrinking */
+    font-size:0.9rem;
+    padding:8px 16px;
+    white-space:nowrap;             /* prevent wrapping text */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-radius:10px;
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(5px);
+    transition: transform 0.2s;
+  }
+
+  nav a:hover {
+    transform: scale(1.05);
+    background: rgba(255,255,255,0.35);
+  }
+}
+
+  </style>
+<header>
+  <div class="brand">
+    <div class="logo">sri</div>
+    <h1>Sri's Furniture</h1>
+  </div>
+  
+  <!-- NAVIGATION -->
+  <nav id="navbar">
+    <a href="index.html">Home</a>
+    <a href="sofas.html">Sofas</a>
+    <a href="chairs.html">Chairs</a>
+    <a href="beds.html">Beds</a>
+    <a href="fridge.html">Fridges</a>
+    <a href="washing.html">Washing Machines</a>
+    <a href="ac.html">ACs</a>
+    <a href="cooler.html">Coolers</a>
+    <a href="table.html">Tables</a>
+    <a href="mattress.html">Mattresses</a>
+    <a href="wardrobe.html">Wardrobe</a>
+    <a href="pillows.html">Pillows</a>
+    <a href="tv.html">TV</a>
+  </nav>
+</header>
+
+
+  <section id="table">
+    <h2>Tables Collection</h2>
+
+    <div class="grid">
+      <!-- Table Cards -->
+      
+
+
+      <div class="card">
+        <img src="images/table1.webp" alt="Extendable Dining Table">
+        <div class="card-body">
+          <h4 class="title">Glass Top Dining Table (4-Seater)</h4>
+          <div class="meta">Elegant 4-seater black glass-top dining table set with cushioned chairs.</div>
+          <div class="price"></div>
+          <button class="btn" onclick="showDetails(5)">View Details</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/table2.webp" alt="Bedside Table">
+        <div class="card-body">
+          <h4 class="title">Wooden Dining Table (6-Seater Rattan Style)</h4>
+          <div class="meta">Natural rattan-style 6-seater wooden dining table — premium woven design</div>
+          <div class="price"></div>
+          <button class="btn" onclick="showDetails(6)">View Details</button>
+        </div>
+      </div> 
+      <div class="card">
+        <img src="images/table3.webp" alt="Wooden Dining Table">
+        <div class="card-body">
+          <h4 class="title">Modern Glass Dining Table (4-Seater)</h4>
+          <div class="meta">Contemporary black glass dining set with beige seats and clean lines.</div>
+          <div class="price"></div>
+          <button class="btn" onclick="showDetails(1)">View Details</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/table4.webp" alt="Glass Coffee Table">
+        <div class="card-body">
+          <h4 class="title">Round Glass Dining Table (4-Seater)</h4>
+          <div class="meta">Stylish round glass-top dining table — perfect for compact dining spaces.</div>
+          <div class="price"></div>
+          <button class="btn" onclick="showDetails(2)">View Details</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/table5.webp" alt="Foldable Study Table">
+        <div class="card-body">
+          <h4 class="title">Royal Wooden Dining Set (6 Seater)</h4>
+          <div class="meta">Premium dark wood finish with upholstered seats offering both elegance and comfort for large families.</div>
+          <div class="price"></div>
+          <button class="btn" onclick="showDetails(3)">View Details</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/table6.webp" alt="Round Coffee Table">
+        <div class="card-body">
+          <h4 class="title">Luxury Glass Dining Table with Cushion Chairs</h4>
+          <div class="meta">A stylish glass-top table supported by artistic metal legs, paired with soft cushioned chairs.</div>
+          <div class="price"></div>
+          <button class="btn" onclick="showDetails(4)">View Details</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/table7.webp" alt="Extendable Dining Table">
+        <div class="card-body">
+          <h4 class="title">Modern Oval Coffee Table (Glass Top)</h4>
+          <div class="meta">A unique oval glass coffee table with dual shelves, perfect for living rooms or lounge setups.</div>
+          <div class="price"></div>
+          <button class="btn" onclick="showDetails(5)">View Details</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/table8.webp" alt="Bedside Table">
+        <div class="card-body">
+          <h4 class="title">Designer Black Coffee Table (Glass)</h4>
+          <div class="meta">Minimalist design with glossy black glass and metallic accents for a bold, modern touch.</div>
+          <div class="price"></div>
+          <button class="btn" onclick="showDetails(6)">View Details</button>
+        </div>
+      </div>
+      <div class="card">
+        <img src="images/table9.webp" alt="Wooden Dining Table">
+        <div class="card-body">
+          <h4 class="title">Premium Golden Frame Coffee Table (Glass)</h4>
+          <div class="meta">Elegant two-tier glass table with a golden frame, perfect for adding a luxurious vibe to any space.</div>
+          <div class="price"></div>
+          <button class="btn" onclick="showDetails(1)">View Details</button>
+        </div>
+      </div>
+
+     
+
+      <div class="card">
+        <img src="images/table11.webp" alt="Foldable Study Table">
+        <div class="card-body">
+          <h4 class="title">Elegant White Dining Table (6 Seater)</h4>
+          <div class="meta">A chic and refined dining table with a white marble-inspired top and cushioned chairs for a classy look.</div>
+          <div class="price"></div>
+          <button class="btn" onclick="showDetails(3)">View Details</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/table12.webp" alt="Round Coffee Table">
+        <div class="card-body">
+          <h4 class="title">Contemporary High-Gloss Table</h4>
+          <div class="meta">High-shine white lacquer finish with clean edges brings a premium modern look to your dining room.</div>
+          <div class="price"></div>
+          <button class="btn" onclick="showDetails(4)">View Details</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/table13.webp" alt="Extendable Dining Table">
+        <div class="card-body">
+          <h4 class="title">Vintage Carved Wooden Table</h4>
+          <div class="meta">Intricately hand-carved legs and borders — perfect for traditional and royal-style décor..</div>
+          <div class="price"></div>
+          <button class="btn" onclick="showDetails(5)">View Details</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/table14.webp" alt="Bedside Table">
+        <div class="card-body">
+          <h4 class="title">Outdoor Patio Dining Table</h4>
+          <div class="meta">Weather-resistant and sturdy; perfect for gardens or terraces for outdoor family meals.</div>
+          <div class="price"></div>
+          <button class="btn" onclick="showDetails(6)">View Details</button>
+        </div>
+      </div>
+      <div class="card">
+        <img src="images/table15.webp" alt="Wooden Dining Table">
+        <div class="card-body">
+          <h4 class="title">Green Top Steel Dining Set</h4>
+          <div class="meta">A modern 4-seater dining table with a bright green glass top and chrome legs..</div>
+          <div class="price"></div>
+          <button class="btn" onclick="showDetails(1)">View Details</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/table16.webp" alt="Glass Coffee Table">
+        <div class="card-body">
+          <h4 class="title">Luxury Designer Glass Dining Table</h4>
+          <div class="meta">A designer centerpiece featuring curved glass legs and a tempered top for a truly modern look.</div>
+          <div class="price"></div>
+          <button class="btn" onclick="showDetails(2)">View Details</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/table17.webp" alt="Foldable Study Table">
+        <div class="card-body">
+          <h4 class="title">Scandinavian Minimal Dining Table</h4>
+          <div class="meta">Clean lines, natural tones, and light wood finish reflect Scandinavian simplicity and elegance.</div>
+          <div class="price"></div>
+          <button class="btn" onclick="showDetails(3)">View Details</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/table18.webp" alt="Round Coffee Table">
+        <div class="card-body">
+          <h4 class="title">Ebony Luxe 6-Seater Dining Set</h4>
+          <div class="meta">This elegant 6-seater dining table features a smooth black matte finish with beige upholstered chairs, creating a perfect balance of sophistication and comfort.</div>
+          <div class="price"></div>
+          <button class="btn" onclick="showDetails(4)">View Details</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/table19.webp" alt="Extendable Dining Table">
+        <div class="card-body">
+          <h4 class="title">White Elegant Family Set</h4>
+          <div class="meta">This 6-seater dining table features a minimalist white finish with cushioned chairs..</div>
+          <div class="price"></div>
+          <button class="btn" onclick="showDetails(5)">View Details</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/table20.webp" alt="Bedside Table">
+        <div class="card-body">
+          <h4 class="title">Modern Urban Dining Set</h4>
+          <div class="meta">A sophisticated 6-seater with a matte dark tabletop and beige padded chairs..</div>
+          <div class="price"></div>
+          <button class="btn" onclick="showDetails(6)">View Details</button>
+        </div>
+      </div> 
+       <div class="card">
+        <img src="images/table21.webp" alt="Bedside Table">
+        <div class="card-body">
+          <h4 class="title">Glass Top Rattan Dining Table</h4>
+          <div class="meta">A luxurious 6-seater table with a transparent glass top and woven rattan-style chairs..</div>
+          <div class="price"></div>
+          <button class="btn" onclick="showDetails(6)">View Details</button>
+        </div>
+      </div>
+    </div> 
+  </section>
+    <!-- Modal -->
+    <div id="tableModal" class="modal">
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+
+    <footer>© 2025 Jay's Furniture. All rights reserved.</footer>
+  </div>
+
+  <script>
+   /* const tables = {
+      1: { name:"Wooden Dining Table", size:"6 Seater", model:"WD-101", material:"Solid Wood", details:"Solid wood, perfect for family meals.", image:"table1.webp" },
+      2: { name:"Glass Coffee Table", size:"80x40 cm", model:"GC-202", material:"Tempered Glass & Wood", details:"Modern glass design for living rooms.", image:"table2.webp" },
+      3: { name:"Foldable Study Table", size:"120x60 cm", model:"FS-303", material:"Engineered Wood", details:"Compact and practical for students.", image:"table3.webp" },
+      4: { name:"Round Coffee Table", size:"70x70 cm", model:"RC-404", material:"Wood", details:"Stylish round design with wood finish.", image:"table4.webp" },
+      5: { name:"Extendable Dining Table", size:"4-8 Seater", model:"ED-505", material:"Wood & Metal", details:"Adjustable size for more guests.", image:"table5.webp" },
+
+      6: { name:"Bedside Table", size:"50x40 cm", model:"BT-606", material:"Wood", details:"Compact bedside table with drawer.", image:"table6.webp" },
+      7: { name:"Wooden Dining Table", size:"6 Seater", model:"WD-101", material:"Solid Wood", details:"Solid wood, perfect for family meals.", image:"table7.webp" },
+      8: { name:"Glass Coffee Table", size:"80x40 cm", model:"GC-202", material:"Tempered Glass & Wood", details:"Modern glass design for living rooms.", image:"table8.webp" },
+      9: { name:"Foldable Study Table", size:"120x60 cm", model:"FS-303", material:"Engineered Wood", details:"Compact and practical for students.", image:"table9.webp" },
+      10: { name:"Round Coffee Table", size:"70x70 cm", model:"RC-404", material:"Wood", details:"Stylish round design with wood finish.", image:"table10.webp"},
+      11: { name:"Extendable Dining Table", size:"4-8 Seater", model:"ED-505", material:"Wood & Metal", details:"Adjustable size for more guests.", image:"table11.webp" },
+      12: { name:"Bedside Table", size:"50x40 cm", model:"BT-606", material:"Wood", details:"Compact bedside table with drawer.", image:"table12.webp" },
+      13: { name:"Wooden Dining Table", size:"6 Seater", model:"WD-101", material:"Solid Wood", details:"Solid wood, perfect for family meals.", image:"table13.webp" },
+      14: { name:"Glass Coffee Table", size:"80x40 cm", model:"GC-202", material:"Tempered Glass & Wood", details:"Modern glass design for living rooms.", image:"table14.webp" },
+      15: { name:"Foldable Study Table", size:"120x60 cm", model:"FS-303", material:"Engineered Wood", details:"Compact and practical for students.", image:"table15.webp" },
+      16: { name:"Round Coffee Table", size:"70x70 cm", model:"RC-404", material:"Wood", details:"Stylish round design with wood finish.", image:"table16.webp" },
+      17: { name:"Extendable Dining Table", size:"4-8 Seater", model:"ED-505", material:"Wood & Metal", details:"Adjustable size for more guests.", image:"table17.webp" },
+      18: { name:"Bedside Table", size:"50x40 cm", model:"BT-606", material:"Wood", details:"Compact bedside table with drawer.", image:"table18.webp" },
+      19: { name:"Wooden Dining Table", size:"6 Seater", model:"WD-101", material:"Solid Wood", details:"Solid wood, perfect for family meals.", image:"table19.webp" },
+      20: { name:"Glass Coffee Table", size:"80x40 cm", model:"GC-202", material:"Tempered Glass & Wood", details:"Modern glass design for living rooms.", image:"table20.webp" },
+      21: { name:"Glass Coffee Table", size:"80x40 cm", model:"GC-202", material:"Tempered Glass & Wood", details:"Modern glass design for living rooms.", image:"table21.webp" },
+  
+  
+    };*/
+
+    function showDetails(id) {
+      const product = tables[id];
+      const modal = document.getElementById('tableModal');
+      const content = document.getElementById('modalContent');
+      content.innerHTML = `
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img src="images/${product.image}" alt="${product.name}">
+        <h3>${product.name}</h3>
+        <ul id="modalSpecs">
+          <li><strong>Size:</strong> ${product.size}</li>
+          <li><strong>Model:</strong> ${product.model}</li>
+          <li><strong>Material:</strong> ${product.material}</li>
+          <li><strong>Details:</strong> ${product.details}</li>
+        </ul>
+      `;
+      modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('tableModal').style.display = 'none';
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById('tableModal');
+      if(event.target === modal) modal.style.display = 'none';
+    } 
+
+
+      
+  // Highlight current page link in navbar
+  const currentPage = location.pathname.split("/").pop(); // e.g., "fridge.html"
+  const navLinks = document.querySelectorAll("#navbar a");
+  navLinks.forEach(link => {
+    if(link.getAttribute("href") === currentPage){
+      link.classList.add("active");
+      // Scroll it into view for mobile horizontal nav
+      link.scrollIntoView({behavior: "smooth", inline: "center"});
+    }
+  });
+  </script>
+</body>
+</html>
